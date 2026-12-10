@@ -10,8 +10,8 @@ from typing import List, Tuple
 from flask import Flask, jsonify, request, render_template
 from flask.helpers import send_file
 
-from reportlab.lib.pagesizes import letter
-from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import letter  # type: ignore[import-untyped]
+from reportlab.pdfgen import canvas  # type: ignore[import-untyped]
 
 app = Flask(__name__)
 
@@ -114,7 +114,7 @@ def _strength_from_features(
     if is_common:
         score = score * 0.25
 
-    score_int = max(0, min(100, int(round(score))))
+    score_int = max(0, min(100, round(score)))
 
     # Strength level thresholds
     if score_int < 20:
